@@ -76,6 +76,7 @@ export default function ReviewWriter() {
         body: JSON.stringify({ imageData: b64, mimeType: file.type }),
       });
       const data = await res.json();
+      if (data.error) { setError(data.error); setLoading(false); return; }
       if (!data.products?.length) { setError("No products found. Try the 'Review Your Purchases' screen."); setLoading(false); return; }
       setProducts(data.products);
       setStep(STEPS.PICK);
