@@ -9,7 +9,7 @@ export async function POST(request) {
     const base64 = imageData.includes(",") ? imageData.split(",")[1] : imageData;
 
     const response = await client.messages.create({
-      model: "claude-sonnet-4-5-20250514",
+      model: "claude-sonnet-4-5-20250929",
       max_tokens: 1024,
       messages: [
         {
