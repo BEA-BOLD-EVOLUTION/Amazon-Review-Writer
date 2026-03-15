@@ -21,7 +21,7 @@ export async function POST(request) {
             },
             {
               type: "text",
-              text: 'Extract every product name from this Amazon screenshot. Return ONLY valid JSON: {"products":["Product Name 1","Product Name 2"]}. If no products are visible, return {"products":[]}.',
+              text: 'Extract every product name from this Amazon purchase screenshot. Include the full product name as shown, even if truncated with "...". Return ONLY valid JSON: {"products":["Product Name 1","Product Name 2"]}. If no products are visible, return {"products":[]}.',
             },
           ],
         },
@@ -30,6 +30,10 @@ export async function POST(request) {
 
     const raw = response.content?.find((b) => b.type === "text")?.text || "{}";
     const parsed = JSON.parse(raw.replace(/```json|```/g, "").trim());
+
+    if (!parsed.products) {
+      return Response.json({ products: [] });
+    }
 
     return Response.json(parsed);
   } catch (e) {
